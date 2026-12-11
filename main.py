@@ -1,24 +1,29 @@
-"""Your Dog's One-Line Yelp Review of Living With You — entry program."""
-import os
+"""Entry program: dog Yelp review one-liner for make.fun."""
+from pathlib import Path
 
-LINE = '★★★★☆ He owns a pet-clothing shop, yet I go out naked; dinner is prompt, the sofa is forbidden, and I renew my lease daily.'
+REVIEW = (
+    "★★★★☆ I'm Mili, 4.5 kg, half the shop's name: he sells dog "
+    "clothes, I go out naked, and 1.75 kg Lailaizi — not in the "
+    "name — wears my old coat."
+)
 
 
-def get_line():
-    # Joke lands in the first clause: the owner sells pet clothing and
-    # his own dog goes out naked. Rating up front, one household, dog
-    # voice throughout. Gate: 1-199 characters.
-    assert 1 <= len(LINE) <= 199
-    assert "\n" not in LINE
-    return LINE
+def review_text():
+    # Real household only: Mili is half the shop name, the owner
+    # sells dog clothes, and Lailaizi arrived after the name.
+    if not 1 <= len(REVIEW) <= 199:
+        raise ValueError("review must be 1-199 characters")
+    if "\n" in REVIEW:
+        raise ValueError("review must be one line")
+    return REVIEW
 
 
 def main():
-    line = get_line()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line)
-    print(line)
+    text = review_text()
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
+    print(text)
 
 
 if __name__ == "__main__":
